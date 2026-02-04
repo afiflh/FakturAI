@@ -1,7 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import {
-  ArrowPathIcon,
   DocumentArrowUpIcon,
   DocumentTextIcon,
   CheckCircleIcon,
@@ -19,7 +17,6 @@ import Footer from '../components/Footer'
 import type { InvoiceData } from '../types/invoice.js'
 
 function Scan() {
-  const navigate = useNavigate()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
@@ -41,19 +38,6 @@ function Scan() {
   // N8N/Flowise webhook URL
   const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL
 
-  const handleDragEnter = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(true)
-  }
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault()
-    setIsDragging(false)
-  }
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-  }
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault()
@@ -401,7 +385,7 @@ function Scan() {
           {selectedFile && !invoiceData && (
             <div style={{ background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', borderRadius: '20px', padding: '2rem', textAlign: 'center', position: 'relative' }}>
               {/* Cancel Button (X) */}
-              <button 
+              <button
                 onClick={resetState}
                 style={{
                   position: 'absolute',
@@ -433,10 +417,10 @@ function Scan() {
 
               {selectedFile.type.startsWith('image/') && (
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
-                  <img 
-                    src={URL.createObjectURL(selectedFile)} 
-                    alt="Preview" 
-                    style={{ maxWidth: '100%', maxHeight: '400px', borderRadius: '12px' }} 
+                  <img
+                    src={URL.createObjectURL(selectedFile)}
+                    alt="Preview"
+                    style={{ maxWidth: '100%', maxHeight: '400px', borderRadius: '12px' }}
                   />
                 </div>
               )}
@@ -451,13 +435,13 @@ function Scan() {
 
               {isProcessing ? (
                 <div>
-                  <div 
-                    style={{ 
-                      width: '40px', 
-                      height: '40px', 
-                      border: '4px solid rgba(255,255,255,0.3)', 
-                      borderTop: '4px solid white', 
-                      borderRadius: '50%', 
+                  <div
+                    style={{
+                      width: '40px',
+                      height: '40px',
+                      border: '4px solid rgba(255,255,255,0.3)',
+                      borderTop: '4px solid white',
+                      borderRadius: '50%',
                       margin: '0 auto 1rem',
                       animation: 'spin 1s linear infinite'
                     }}
